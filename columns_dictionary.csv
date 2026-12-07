@@ -1,0 +1,45 @@
+﻿column,description
+account,Readable account label (page name; two User IDs with one name are told apart by the last 4 digits of the ID)
+user_id,Facebook User ID as in posts.csv
+user_url,Page URL as in posts.csv
+n_posts,Number of the account's posts in the dataset
+data_status,assessable = at least 10 posts; insufficient_data = fewer than 10 posts and excluded from flagged_accounts.csv
+id_format,Observed Facebook User ID format cohort (length and prefix); not a verified page-creation date
+first_post,Timestamp of the first post (timezone not specified in the file)
+last_post,Timestamp of the last post
+tier,"Screening tier under baseline thresholds: Strong = 3 evidence domains, Moderate = 2, Weak = 1, Not flagged = 0; not proof of coordination (accounts with fewer than 3 testable domains are capped at Weak). For data_status = insufficient_data the tier is not meaningful (shown as Not flagged by default)."
+tier_lenient,Same tier under the lenient thresholds (Stage 11.3)
+tier_strict,Same tier under the strict thresholds (Stage 11.3)
+robust_flag,True if the account is flagged (Weak or higher) under all three threshold settings
+flagged_core,True = Strong or Moderate; False = Weak (watch list) or Not flagged
+profile,Main descriptive pattern: minute-pattern anomaly / concentrated posting hours / caption reuse-linkage / content-farm heuristic / low response (context only)
+pattern,"Raw indicators triggered: caption reuse/linkage, timing pattern, content-farm heuristic, low response (context only)"
+n_families_triggered,Number of evidence domains triggered (0-3); F1 and F2 are counted together
+n_families_testable,Number of evidence domains testable given the account's number of posts (0-3)
+D1_caption_reuse_linkage,1 if F1 OR F2; combined because both derive from the same caption-family clustering; testable at 10+ posts
+D2_timing_pattern,Same as F3: minute-of-hour anomaly or concentrated posting hours; not proof of automation
+D3_content_farm_heuristic,Same as F4: heuristic requiring at least 2 of 4 content markers
+F1_template_reuse,1 = at least 50% of the account's posts are in caption families used by other accounts; 0 = not; empty = not testable (<5 posts)
+F2_rare_caption_link,1 = shares a caption family used by at most 5 accounts with another account; empty = <10 posts
+F3_automated_timing,"1 = minute-of-hour not uniform (Monte-Carlo chi-square, Bonferroni) or >=50% of posts in 2 hours of the day; empty = <30 posts"
+F4_content_farm_markers,"1 = at least 2 of 4 markers (own-caption repetition, off-topic hashtags, synthetic/unsourced content, virality bait); empty = <10 posts"
+F5_low_organic_response,"1 = interaction share is low relative to post share; contextual only, excluded from the tier; empty = <30 posts"
+pct_posts_in_cross_account_families,Share of the account's posts in caption families used by 2+ accounts
+n_rare_families_shared,Number of rare caption families (<=5 accounts) the account shares with others
+rare_partners,Accounts it shares those rare captions with
+minute_chi2,Chi-square statistic of the minute-of-hour distribution vs uniform (accounts with >=30 posts)
+minute_p_mc,Monte-Carlo p-value of that test; compare with the Bonferroni alpha printed in Stage 11
+top2_hours_share,Share of the account's posts in its two most frequent hours of the day
+own_repeat_share,Share of the account's usable captions that repeat an earlier caption of the same account
+offtopic_hashtag_share,Share of posts with off-topic hashtags (Stage 10 list)
+synthetic_share,Share of posts with synthetic/unsourced-content markers
+bait_share,Share of posts with virality / engagement-bait phrases
+median_interactions,Median of reactions + comments + shares per post
+share_of_posts,Account's share of all posts in the dataset
+share_of_interactions,Account's share of all interactions in the dataset
+interaction_to_post_share_ratio,share_of_interactions / share_of_posts (low = volume without audience)
+main_narrative_group,Most frequent coarse narrative group of the account's posts (Stage 10c)
+network_community,"Community in the caption-sharing network (Stage 9, Louvain); empty = not in the network"
+identity_note,"Notes on account identity (shared page name, confusable characters)"
+evidence_summary,Plain-language summary of the triggered indicators
+example_post_urls,Up to 3 direct post URLs for manual review; examples do not prove coordination
